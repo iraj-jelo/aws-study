@@ -2,7 +2,7 @@
 
 Advanced practical course · AWS IAM · Python/Boto3 · Pulumi · GitHub Actions · Kubernetes
 
-The central principle of this module is: applications and automation should obtain temporary, narrowly scoped AWS credentials through an appropriate identity mechanism instead of relying on long-lived access keys.
+**The central principle of this module is:** applications and automation should obtain temporary, narrowly scoped AWS credentials through an appropriate identity mechanism instead of relying on long-lived access keys.
 
 We'll connect IAM to everyday developer and DevOps workflows, then build a CI/CD pipeline that deploys an application without storing permanent AWS access keys in GitHub repository secrets.
 
@@ -27,29 +27,6 @@ Different actors need different identities. A human developer, a CI pipeline, an
 
 ![alt text](img/d06.png)
 
-Human developer
-
-IAM Identity Center / federated sign-in
-
-Temporary credentials
-
-AWS CLI · Pulumi · Python/Boto3
-
-Resolve credentials through supported providers
-
-GitHub Actions
-
-OIDC → deployment role
-
-AWS workloads
-
-Attached or federated role
-
-Authorized API requests
-
-AWS services
-
-S3 · Lambda · ECR · CloudFormation · other APIs
 
 Notice that there is no single shared credential for all these actors. Each receives credentials appropriate to its execution environment, and each identity has its own permissions.
 
