@@ -298,7 +298,7 @@ The role's trust policy must allow the Lambda service principal, `lambda.amazona
 
 The same principle applies to ECS tasks, containerized applications, and other AWS-integrated execution environments. Choose the identity mechanism designed for that environment instead of distributing a permanent credential to every container.
 
-One important distinction: for ECS, task roles provide application permissions, whereas task execution roles provide permissions needed by the ECS agent for operations such as pulling images and delivering logs. They should not be conflated.
+**One important distinction:** for ECS, task roles provide application permissions, whereas task execution roles provide permissions needed by the ECS agent for operations such as pulling images and delivering logs. They should not be conflated.
 
 ## 5. GitHub Actions OIDC federation
 
@@ -311,22 +311,6 @@ A traditional CI/CD workflow might store an AWS access key and secret key in Git
 With OpenID Connect (OIDC), GitHub issues a short-lived identity token for a workflow run. AWS validates that token against a configured identity provider and issues temporary AWS credentials for an IAM role.
 
 ![alt text](img/d06-1.png)
-
-GitHub Actions workflow
-
-A permitted repository and workflow run
-
-GitHub OIDC token
-
-JWT containing issuer, audience, and identity claims
-
-AWS IAM trust policy
-
-Validates the configured issuer and claim conditions
-
-AWS STS → assumed deployment role
-
-Temporary credentials scoped to that role
 
 GitHub documents this flow specifically for AWS, and AWS recommends OIDC federation to avoid storing long-lived credentials in external applications.&#x20;
 
