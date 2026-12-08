@@ -354,7 +354,7 @@ Replace the account ID and repository placeholders with your actual values. The 
 
 This policy allows the designated repository's `main` branch to assume the role, provided the remaining token validation requirements are met. A workflow triggered from a different branch will not match this subject condition.
 
-Production warning: Don't use a wildcard subject such as `repo:OWNER/REPOSITORY:*` without understanding the additional workflows and execution contexts it trusts. If you deploy through GitHub Environments, the subject claim can take a different form, such as `repo:OWNER/REPOSITORY:environment:production`; design the trust condition to match the actual, intended deployment context.
+**Production warning:** Don't use a wildcard subject such as `repo:OWNER/REPOSITORY:*` without understanding the additional workflows and execution contexts it trusts. If you deploy through GitHub Environments, the subject claim can take a different form, such as `repo:OWNER/REPOSITORY:environment:production`; design the trust condition to match the actual, intended deployment context.
 
 ### 5.3 What permissions does the role need?
 
@@ -602,20 +602,6 @@ AWS supports two primary mechanisms: EKS Pod Identity and IAM Roles for Service 
 
 ![alt text](img/d06-2.png)
 
-### EKS Pod Identity
-
-Kubernetes service account
-
-namespace: books · service account: api
-
-EKS Pod Identity association
-
-Maps the service account to an IAM role
-
-IAM role → temporary credentials
-
-Boto3 uses the supported credential chain
-
 ### 7.1 EKS Pod Identity
 
 The setup requires:
@@ -662,22 +648,6 @@ These identities should not automatically share the same permissions.
 **A recommended deployment structure**
 
 ![alt text](img/d06-3.png)
-
-GitHub Actions
-
-OIDC federation
-
-Pulumi deployment role
-
-Provision or update only approved infrastructure
-
-IAM roles
-
-Controlled by infrastructure administration
-
-Application
-
-Uses its own runtime identity
 
 For Pulumi, the AWS provider can use the standard AWS credential chain. When the CI workflow has already assumed the deployment role, Pulumi can use those temporary credentials without another permanent key.
 
