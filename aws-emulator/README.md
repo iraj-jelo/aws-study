@@ -62,7 +62,19 @@ aws sts get-caller-identity
 or
 
 ```python
+import os
+
 import boto3
+
+os.environ["AWS_ENDPOINT_URL"] = "https://127.0.0.1:9297"
+os.environ["AWS_SHARED_CREDENTIALS_FILE"] = "~/.aws/emulator/9297/emulator_credentials"
+os.environ["AWS_CONFIG_FILE"] = "~/.aws/emulator/9297/config"
+os.environ["AWS_CA_BUNDLE"] = "~/.aws/emulator/9297/ca.pem"
+os.environ["AWS_EC2_METADATA_DISABLED"] = "true"
+os.environ["AWS_DISABLE_HOST_PREFIX_INJECTION"] = "true"
+os.environ["AWS_REGION"] = "us-east-1"
+os.environ["AWS_DEFAULT_REGION"] = "us-east-1"
+
 
 s3 = boto3.client("s3")
 print(s3.list_buckets()["Buckets"])
