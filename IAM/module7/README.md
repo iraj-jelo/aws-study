@@ -14,27 +14,7 @@ The most important skill in IAM troubleshooting is to identify the exact princip
 
 A failed request doesn't automatically mean the identity policy is missing an `Allow`. The request might be blocked by an explicit deny, a permissions boundary, an organization policy, a resource policy, a trust policy, or a service-specific authorization rule.
 
-![alt text](img/d06.png)
-
-1\. Capture the failed API request
-
-Principal · API action · Resource · Region · Timestamp · Error message
-
-2\. Identify the credentials in use
-
-IAM user, assumed role, federated session, or workload identity
-
-3\. Inspect the authorization path
-
-Identity policy · Resource policy · Trust policy · Boundaries · Organization controls
-
-4\. Correlate evidence
-
-CloudTrail · IAM Access Analyzer · Policy Simulator · Service-specific logs
-
-5\. Apply and verify the smallest safe change
-
-Correct the cause, test the intended access, and verify that unintended access remains denied.
+![alt text](img/d07.png)
 
 The order matters. For example, adding `s3:GetObject` to an identity policy will not fix a request blocked by an explicit deny in an applicable policy.
 
@@ -169,7 +149,7 @@ AWS Identity and Access Management
 +1
 
 
-![alt text](img/d06-1.png)
+![alt text](img/d07-1.png)
 
 External access analysis
 
@@ -538,7 +518,7 @@ These commands help establish what the role is allowed to do and who is allowed 
 
 A role has two conceptually distinct policy layers.
 
-![alt text](img/d06-2.png)
+![alt text](img/d07-2.png)
 
 Trust policy
 
