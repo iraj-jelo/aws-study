@@ -46,7 +46,7 @@ docker run -d --rm --memory=2g --memory-swap=2g -p "127.0.0.1:${port}:${port}" `
   aws-emulator -p $port
 ```
 
-### To point your SDK at a local emulator.
+### To point your SDK at a local emulator
 
 Start the emulator. For more information, see Getting started with AWS Emulator.
 
