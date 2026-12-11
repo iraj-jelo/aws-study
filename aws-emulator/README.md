@@ -26,10 +26,24 @@ Create the directory that the container shares with your machine. On Linux, if y
 mkdir -p ~/.aws/emulator
 ```
 
-Start the container:
+Start the container for **macOS and Linux**:
 
 ```bash
-docker run -d --rm --memory=2g --memory-swap=2g -p 127.0.0.1:9297:9297 --name=aws-emulator -e HOME=~ -e  EMULATOR_TELEMETRY=off -v ~/.aws/emulator:/home/emulator/.aws/emulator aws-emulator -p 9297 -b 127.0.0.1
+PORT=9297
+docker run --rm --memory=2g --memory-swap=2g -p 127.0.0.1:$PORT:$PORT \
+  -e  EMULATOR_TELEMETRY=off \
+  -e HOME="$HOME" -v "$HOME/.aws/emulator:$HOME/.aws/emulator" \
+  aws-emulator -p $PORT
+```
+
+Start the container for **windows**:
+```
+$port = 9297
+docker run -d --rm --memory=2g --memory-swap=2g -p "127.0.0.1:${port}:${port}" `
+  --name aws-emulator `
+  -e  EMULATOR_TELEMETRY=off `
+  -v "$env:USERPROFILE\.aws\emulator:/home/emulator/.aws/emulator" `
+  aws-emulator -p $port
 ```
 
 ### To point your SDK at a local emulator.
