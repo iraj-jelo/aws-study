@@ -29,8 +29,7 @@ mkdir -p ~/.aws/emulator
 Start the container:
 
 ```bash
-docker run -d --rm --memory=2g --memory-swap=2g -p 127.0.0.1:9297:9297 --name=aws-emulator -e HOME=/c/Users/C1 -e
-   EMULATOR_TELEMETRY=off -v /c/Users/C1/.aws/emulator:/c/Users/C1/.aws/emulator aws-emulator -p 9297 -b 127.0.0.1
+docker run -d --rm --memory=2g --memory-swap=2g -p 127.0.0.1:9297:9297 --name=aws-emulator -e HOME=~ -e  EMULATOR_TELEMETRY=off -v ~/.aws/emulator:/home/emulator/.aws/emulator aws-emulator -p 9297 -b 127.0.0.1
 ```
 
 ### To point your SDK at a local emulator.
