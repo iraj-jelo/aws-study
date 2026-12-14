@@ -34,13 +34,7 @@ Reviews policy documents for errors, security warnings, overly broad permissions
 
 CLI: `aws accessanalyzer validate-policy`
 
-AWS recommends validating policies and reviewing the findings before using them to grant access.&#x20;
-
-[image](https://www.google.com/s2/favicons?domain=https://docs.aws.amazon.com\&sz=32)
-
-AWS Identity and Access Management
-
-+1
+AWS recommends validating policies and reviewing the findings before using them to grant access.
 
 
 
