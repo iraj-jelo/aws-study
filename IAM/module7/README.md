@@ -22,17 +22,19 @@ The order matters. For example, adding `s3:GetObject` to an identity policy will
 
 These tools solve related but different problems. Don't treat them as interchangeable.
 
-**IAM Policy Simulator**
+- **IAM Policy Simulator**
 
-Tests whether selected requests are allowed or denied under the policies and context represented in the simulation. Useful for testing policy changes before applying them.
+  Tests whether selected requests are allowed or denied under the policies and context represented in the simulation. Useful for testing policy changes before applying them.
 
-Console: IAM → Policy Simulator · CLI: `aws iam simulate-principal-policy`
+  **Console:** IAM → Policy Simulator
 
-**IAM Access Analyzer policy validation**
+  **CLI:** `aws iam simulate-principal-policy`
 
-Reviews policy documents for errors, security warnings, overly broad permissions, and recommendations. It helps answer whether a policy is well-formed and follows AWS security best practices.
+- **IAM Access Analyzer policy validation**
 
-CLI: `aws accessanalyzer validate-policy`
+  Reviews policy documents for errors, security warnings, overly broad permissions, and recommendations. It helps answer whether a policy is well-formed and follows AWS security best practices.
+
+  **CLI:** `aws accessanalyzer validate-policy`
 
 AWS recommends validating policies and reviewing the findings before using them to grant access.
 
