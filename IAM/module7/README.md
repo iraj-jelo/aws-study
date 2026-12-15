@@ -361,15 +361,9 @@ In particular:
 - Some services provide action-level detail, while others provide only service-level information.
 - The generated policy may need resource ARNs, conditions, or additional actions to be completed manually.
 
-AWS explicitly recommends using CloudTrail for auditing and policy generation for refining permissions—not the other way around.&#x20;
+AWS explicitly recommends using CloudTrail for auditing and policy generation for refining permissions—not the other way around.
 
-[image](https://www.google.com/s2/favicons?domain=https://docs.aws.amazon.com\&sz=32)
-
-AWS Identity and Access Management
-
-
-
-Production recommendation: generate a candidate policy, review it, and deploy it through a controlled change. Don't automatically replace a working production policy with a generated template.
+**Production recommendation:** generate a candidate policy, review it, and deploy it through a controlled change. Don't automatically replace a working production policy with a generated template.
 
 ## 7. Debugging `AccessDenied`, trust-policy errors, and missing permissions
 
@@ -413,14 +407,7 @@ For example, a developer may intend to use an SSO profile but accidentally run a
 | `ExpiredToken`                             | Credential expiration, refresh behavior, and the active credential source       |
 | `InvalidClientTokenId` or signature errors | Credential validity, profile selection, signing configuration, and system clock |
 
-AWS documents these distinct denial cases and recommends checking all applicable policy types rather than changing only the first policy you notice.&#x20;
-
-[image](https://www.google.com/s2/favicons?domain=https://docs.aws.amazon.com\&sz=32)
-
-AWS Identity and Access Management
-
-+1
-
+AWS documents these distinct denial cases and recommends checking all applicable policy types rather than changing only the first policy you notice
 
 
 ### 7.3 Inspect the role's policies
@@ -463,20 +450,6 @@ These commands help establish what the role is allowed to do and who is allowed 
 A role has two conceptually distinct policy layers.
 
 ![alt text](img/d07-2.png)
-
-Trust policy
-
-Answers: Who or what is allowed to assume this role?
-
-Example principal: a specific GitHub Actions OIDC provider, an AWS service, or another trusted AWS role.
-
-STS issues temporary credentials if the assumption request is authorized.
-
-Permissions policy
-
-Answers: What can the resulting role session do?
-
-Example permissions: read specified S3 objects or publish messages to a particular queue.
 
 Adding `s3:GetObject` to a role's permissions policy does not fix a caller that is unable to assume the role in the first place.
 
