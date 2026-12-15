@@ -241,7 +241,7 @@ For example, a failed event might contain:
 
 This hypothetical record tells us the request was made by an assumed role. It does not tell us, by itself, which policy caused the denial.
 
-Important: not every denied request will necessarily be recorded in CloudTrail in the same way. Event availability and error detail depend on the service and event type. For S3 object operations, make sure the relevant data events are configured if you need that activity in your audit trail.
+**Important:** not every denied request will necessarily be recorded in CloudTrail in the same way. Event availability and error detail depend on the service and event type. For S3 object operations, make sure the relevant data events are configured if you need that activity in your audit trail.
 
 ### 4.2 Query CloudTrail from Python
 
@@ -294,8 +294,8 @@ Access Advisor helps you determine which AWS services an identity has accessed a
 
 It answers a different question from CloudTrail:
 
-- CloudTrail: What activity was recorded?
-- Access Advisor: Which services or supported actions have been accessed, and when was access last recorded?
+- **CloudTrail:** What activity was recorded?
+- **Access Advisor:** Which services or supported actions have been accessed, and when was access last recorded?
 
 IAM Access Analyzer policy generation can use last-accessed information alongside CloudTrail activity.
 
