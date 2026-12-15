@@ -26,15 +26,15 @@ These tools solve related but different problems. Don't treat them as interchang
 
   Tests whether selected requests are allowed or denied under the policies and context represented in the simulation. Useful for testing policy changes before applying them.
 
-  **Console:** IAM → Policy Simulator
+  - **Console:** IAM → Policy Simulator
 
-  **CLI:** `aws iam simulate-principal-policy`
+  - **CLI:** `aws iam simulate-principal-policy`
 
 - **IAM Access Analyzer policy validation**
 
   Reviews policy documents for errors, security warnings, overly broad permissions, and recommendations. It helps answer whether a policy is well-formed and follows AWS security best practices.
 
-  **CLI:** `aws accessanalyzer validate-policy`
+  - **CLI:** `aws accessanalyzer validate-policy`
 
 AWS recommends validating policies and reviewing the findings before using them to grant access.
 
@@ -136,32 +136,11 @@ This example fails the pipeline on validation errors. You can extend it with exp
 
 IAM Access Analyzer helps you discover unintended access and validate whether policies meet security expectations.
 
-It has several distinct capabilities, and each serves a different purpose.&#x20;
-
-[image](https://www.google.com/s2/favicons?domain=https://docs.aws.amazon.com\&sz=32)
-
-AWS Identity and Access Management
-
-+1
+It has several distinct capabilities, and each serves a different purpose.
 
 
 ![alt text](img/d07-1.png)
 
-External access analysis
-
-Identifies supported resources that can be accessed by principals outside your zone of trust, such as another AWS account or the public. The analyzer's zone of trust depends on how it is configured.
-
-Policy validation
-
-Checks policy grammar, security issues, and recommended improvements before deployment.
-
-Unused access analysis
-
-Helps identify unused access and resources so you can reduce excessive permissions.
-
-Policy generation
-
-Uses observed CloudTrail activity to produce a policy template for further refinement.
 
 ### 3.1 Create an external-access analyzer
 
