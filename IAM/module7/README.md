@@ -189,15 +189,7 @@ If access is unintended, change the policy and then verify that the legitimate a
 
 CloudTrail records activity associated with AWS identities and services, including API calls made through the console, AWS CLI, SDKs, and APIs.
 
-The distinction between event types is critical.&#x20;
-
-[image](https://www.google.com/s2/favicons?domain=https://docs.aws.amazon.com\&sz=32)
-
-AWS CloudTrail
-
-+1
-
-
+The distinction between event types is critical.
 
 | Event type              | What it helps investigate                                                                            |
 | ----------------------- | ---------------------------------------------------------------------------------------------------- |
@@ -206,15 +198,7 @@ AWS CloudTrail
 | Network activity events | Selected network-related API activity for supported services                                         |
 | Insights events         | Unusual activity patterns for supported event types and configured monitoring                        |
 
-CloudTrail Event history provides the previous 90 days of management events per Region. It is not a complete long-term audit archive and does not show data events. For longer retention, broader queries, or data-event monitoring, configure an appropriate trail or CloudTrail Lake event data store. Data events and advanced analysis features can incur charges.&#x20;
-
-[image](https://www.google.com/s2/favicons?domain=https://docs.aws.amazon.com\&sz=32)
-
-AWS CloudTrail
-
-+1
-
-
+CloudTrail Event history provides the previous 90 days of management events per Region. It is not a complete long-term audit archive and does not show data events. For longer retention, broader queries, or data-event monitoring, configure an appropriate trail or CloudTrail Lake event data store. Data events and advanced analysis features can incur charges.
 
 ### 4.1 Find failed API calls
 
@@ -313,14 +297,7 @@ It answers a different question from CloudTrail:
 - CloudTrail: What activity was recorded?
 - Access Advisor: Which services or supported actions have been accessed, and when was access last recorded?
 
-IAM Access Analyzer policy generation can use last-accessed information alongside CloudTrail activity.&#x20;
-
-[image](https://www.google.com/s2/favicons?domain=https://docs.aws.amazon.com\&sz=32)
-
-AWS Identity and Access Management
-
-+1
-
+IAM Access Analyzer policy generation can use last-accessed information alongside CloudTrail activity.
 
 
 ### 5.1 Inspect last-accessed information
@@ -361,15 +338,7 @@ Use last-accessed information as evidence, not as an automatic deletion policy.
 
 ## 6. Generate a policy from observed activity
 
-IAM Access Analyzer can generate a policy template from an IAM user's or role's CloudTrail activity. This is particularly useful when an existing role has broad permissions and you want to narrow them.&#x20;
-
-[image](https://www.google.com/s2/favicons?domain=https://docs.aws.amazon.com\&sz=32)
-
-AWS Identity and Access Management
-
-+1
-
-
+IAM Access Analyzer can generate a policy template from an IAM user's or role's CloudTrail activity. This is particularly useful when an existing role has broad permissions and you want to narrow them.
 
 The workflow is:
 
