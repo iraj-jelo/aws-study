@@ -538,7 +538,7 @@ Remember that finding an exposure and proving historical exploitation are differ
 
 ## 9. Hands-on lab — Investigate failed API calls and tighten an overprivileged policy
 
-Recommended environment: a dedicated AWS sandbox account · AWS CLI v2 · Python/Boto3 · Pulumi with Python
+**Recommended environment:** a dedicated AWS sandbox account · AWS CLI v2 · Python/Boto3 · Pulumi with Python
 
 ### Lab scenario
 
