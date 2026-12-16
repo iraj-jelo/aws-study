@@ -29,29 +29,7 @@ Imagine a SaaS application deployed on AWS:
 
 The application works only if every network layer cooperates: name resolution, addressing, routing, transport protocols, and traffic filtering.
 
-![alt text](image.png)
-
-Client
-
-Browser · 203.0.113.25
-
-HTTPS over TCP · destination port 443
-
-Public Application Load Balancer
-
-Receives internet traffic
-
-VPC routing + security controls
-
-Private application tier
-
-10.20.20.15
-
-Private network connection · database port
-
-Private database tier
-
-10.20.30.10
+![alt text](img/image.png)
 
 Illustrative addresses and architecture. The documentation address 203.0.113.25 is not a real client address.
 
@@ -101,25 +79,9 @@ At the receiving end, the process is reversed so the application can interpret t
 
 ### Encapsulation: what happens to the data?
 
-![alt text](image-1.png)
+![alt text](img/image-1.png)
 
 Each layer adds information needed by the next part of the journey.
-
-Conceptual packet structure
-
-Ethernet
-
-Header
-
-IP
-
-Header
-
-TCP
-
-Header
-
-Application data
 
 Simplified illustration. Real packets may contain additional headers, options, or encapsulation layers.
 
@@ -208,7 +170,7 @@ Since 75 falls between 64 and 127:
 
 Notice that the address `192.168.10.75` is a host address, not the network boundary.
 
-![alt text](image-2.png)
+![alt text](img/image-2.png)
 
 Use the interactive subnet explorer above to change the prefix and observe how the network boundary, address range, and number of available addresses change.
 
@@ -315,7 +277,7 @@ Where does traffic for `10.20.30.45` go?
 
 It matches all four prefixes, but `10.20.30.0/24` is the most specific. The packet therefore follows Network C.
 
-![alt text](image-3.png)
+![alt text](img/image-3.png)
 
 <!-- Route selection
 
@@ -396,7 +358,7 @@ The address above is reserved for documentation.
 
 A simplified DNS lookup flow is:
 
-![alt text](image-4.png)
+![alt text](img/image-4.png)
 
 <!-- Application
 
@@ -424,7 +386,7 @@ TCP provides a reliable, ordered byte stream between applications. It uses seque
 
 A simplified connection establishment sequence is the three-way handshake:
 
-![alt text](image-5.png)
+![alt text](img/image-5.png)
 
 <!-- Client
 
@@ -512,7 +474,7 @@ NAT modifies IP addresses and, commonly, transport-layer ports as packets pass t
 
 Consider an application server with private IPv4 address `10.20.20.15` that downloads a software update.
 
-![alt text](image-6.png)
+![alt text](img/image-6.png)
 
 <!-- Private application
 
@@ -717,7 +679,7 @@ Each VPC has 65,536 IPv4 addresses before subnet-level reservations and resource
 
 ### Step 2 — Create the production subnet plan
 
-![alt text](image-7.png)
+![alt text](img/image-7.png)
 <!-- 
 PRODUCTION VPC
 
