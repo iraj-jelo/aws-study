@@ -70,10 +70,10 @@ TLS doesn't fit neatly into just one OSI layer in real implementations. DNS can 
 
 Consider a browser connecting to `https://app.example.com`.
 
-1. Application: The browser prepares an HTTP request.
-2. Transport: TCP establishes a connection to destination port 443, unless the application uses another transport such as QUIC.
-3. Internet: IP provides source and destination addresses.
-4. Link: The device transmits the packet over its current network link.
+1. **Application:** The browser prepares an HTTP request.
+2. **Transport:** TCP establishes a connection to destination port 443, unless the application uses another transport such as QUIC.
+3. **Internet:** IP provides source and destination addresses.
+4. **Link:** The device transmits the packet over its current network link.
 
 At the receiving end, the process is reversed so the application can interpret the request.
 
@@ -87,10 +87,10 @@ Simplified illustration. Real packets may contain additional headers, options, o
 
 The units have different names:
 
-- Application data: the message being sent.
-- TCP segment or UDP datagram: transport-layer unit.
-- IP packet: network-layer unit.
-- Ethernet frame: link-layer unit.
+- **Application data:** the message being sent.
+- **TCP segment or UDP datagram:** transport-layer unit.
+- **IP packet:** network-layer unit.
+- **Ethernet frame:** link-layer unit.
 
 This matters in AWS troubleshooting. A security group might allow the IP protocol and port, yet a connection can still fail because DNS resolved the wrong address, the route is missing, the application isn't listening, or packets cannot traverse a required path.
 
@@ -110,8 +110,8 @@ The binary representation is:
 
 An IP address has two logical parts:
 
-- Network prefix: identifies the network.
-- Host portion: identifies an address within that network.
+- **Network prefix:** identifies the network.
+- **Host portion:** identifies an address within that network.
 
 The boundary is defined by the subnet mask or, more commonly, the CIDR prefix length.
 
