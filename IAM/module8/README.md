@@ -21,53 +21,37 @@ By the end of this module, you'll understand how to:
 
 ## Module map
 
-8.1
+- **8.1 Multi-account AWS Organizations**
 
-Multi-account AWS Organizations
+  Account boundaries, organizational units, management and security accounts.
 
-Account boundaries, organizational units, management and security accounts.
+- **8.2 Permission guardrails and delegated administration**
 
-8.2
+  SCPs, RCPs, permission boundaries, and administrative separation.
 
-Permission guardrails and delegated administration
+- **8.3 Cross-account resource sharing**
 
-SCPs, RCPs, permission boundaries, and administrative separation.
+  Role assumption, resource policies, and AWS RAM.
 
-8.3
+- **8.4 ABAC at scale**
 
-Cross-account resource sharing
+  Principal tags, resource tags, session tags, and governance.
 
-Role assumption, resource policies, and AWS RAM.
+- **8.5 Container and Kubernetes identity**
 
-8.4
+  ECS task roles, EKS Pod Identity, and IRSA.
 
-ABAC at scale
+- **8.6 IAM Roles Anywhere**
 
-Principal tags, resource tags, session tags, and governance.
+  X.509 certificates and temporary AWS credentials for external workloads.
 
-8.5
+- **8.7 Access Analyzer and automated remediation**
 
-Container and Kubernetes identity
+  Findings, validation, monitoring, and controlled remediation.
 
-ECS task roles, EKS Pod Identity, and IRSA.
+- **8.8 Production security review**
 
-8.6
-
-IAM Roles Anywhere
-
-X.509 certificates and temporary AWS credentials for external workloads.
-
-8.7
-
-Access Analyzer and automated remediation
-
-Findings, validation, monitoring, and controlled remediation.
-
-8.8
-
-Production security review
-
-Threat modeling, design trade-offs, and a Pulumi capstone.
+  Threat modeling, design trade-offs, and a Pulumi capstone.
 
 # 8.1 Multi-account AWS Organizations design
 
@@ -80,26 +64,6 @@ In a small environment, one account might host everything. In a production organ
 Consider this architecture:
 
 ![alt text](img/d08.png)
-
-AWS Organizations
-
-Organization-wide governance and policy guardrails
-
-Management account
-
-Organization administration and consolidated billing
-
-Security OU
-
-Log archive, security tooling, audit access
-
-Non-production OU
-
-Development, testing, experimentation
-
-Production OU
-
-Customer-facing workloads and stricter controls
 
 An OU (organizational unit) is a grouping of accounts. You attach supported organization policies to an OU to apply guardrails to its member accounts.
 
@@ -130,13 +94,7 @@ Recommended controls:
 - Protect the management account root user and avoid routine root-user use.
 - Test organization-level policies before applying them broadly.
 
-AWS explicitly recommends restricting management-account access and delegating responsibilities to member accounts where possible.&#x20;
-
-[image](https://www.google.com/s2/favicons?domain=https://docs.aws.amazon.com\&sz=32)
-
-AWS Organizations
-
-
+AWS explicitly recommends restricting management-account access and delegating responsibilities to member accounts where possible.
 
 ## How does an administrator access the member accounts?
 
@@ -205,7 +163,7 @@ For example, suppose an organization wants to prevent deletion of a protected S3
 
 This explicit Deny blocks the matching action, subject to the applicable AWS policy-evaluation rules. Attaching this SCP does not give anyone permission to read or manage S3.
 
-Important: SCPs do not restrict principals in the AWS Organizations management account in the same way they restrict member-account principals. Do not rely on an SCP attached to the organization root as your sole protection for management-account identities.
+**Important:** SCPs do not restrict principals in the AWS Organizations management account in the same way they restrict member-account principals. Do not rely on an SCP attached to the organization root as your sole protection for management-account identities.
 
 ### SCP design recommendations
 
@@ -221,8 +179,8 @@ Resource control policies add a complementary layer by setting a maximum permiss
 
 A useful way to think about the distinction:
 
-- SCP: What may principals in this account do?
-- RCP: What permissions may be exercised on resources protected by this organization policy?
+- **SCP:** What may principals in this account do?
+- **RCP:** What permissions may be exercised on resources protected by this organization policy?
 
 RCP support and exceptions are service-specific. Verify the current AWS documentation before designing a control around a particular resource.
 
@@ -325,15 +283,7 @@ Avoid trusting an entire account or using a broad wildcard principal when a spec
 
 AWS RAM is useful for sharing supported resources such as subnets, resource configurations, and other service resources across accounts.
 
-A resource share specifies the resources, recipient principals, and applicable managed permissions. For supported resources, organization-wide or OU-level sharing can reduce the need to enumerate every account.&#x20;
-
-[image](https://www.google.com/s2/favicons?domain=https://docs.aws.amazon.com\&sz=32)
-
-AWS Resource Access Manager
-
-+1
-
-
+A resource share specifies the resources, recipient principals, and applicable managed permissions. For supported resources, organization-wide or OU-level sharing can reduce the need to enumerate every account.
 
 A recipient still needs the appropriate identity permissions. A RAM share does not automatically give every user in the recipient account unlimited access.
 
@@ -415,15 +365,7 @@ AWS documents ABAC patterns and condition keys in its [IAM tags and access-contr
 
 ## ABAC with EKS Pod Identity
 
-EKS Pod Identity can provide session tags that identify attributes such as the cluster, namespace, and Kubernetes service account. These can support policies that scale across workloads without requiring a separate hard-coded policy for every service account.&#x20;
-
-[image](https://www.google.com/s2/favicons?domain=https://docs.aws.amazon.com\&sz=32)
-
-Amazon EKS
-
-+1
-
-
+EKS Pod Identity can provide session tags that identify attributes such as the cluster, namespace, and Kubernetes service account. These can support policies that scale across workloads without requiring a separate hard-coded policy for every service account.
 
 For example, a role might permit access to resources associated with a particular namespace or workload class. The policy must still validate the attributes and constrain the resources and actions appropriately.
 
@@ -458,15 +400,7 @@ AWS supports two principal patterns for delivering IAM credentials to EKS worklo
 
     Uses the cluster's OIDC identity provider and web-identity federation to associate a Kubernetes service account with an IAM role.
 
-AWS recommends EKS Pod Identity when appropriate for supported workloads. IRSA remains a valid, supported choice for existing systems and cases where Pod Identity's constraints or integration model do not fit.&#x20;
-
-[image](https://www.google.com/s2/favicons?domain=https://docs.aws.amazon.com\&sz=32)
-
-Amazon EKS
-
-+2
-
-
+AWS recommends EKS Pod Identity when appropriate for supported workloads. IRSA remains a valid, supported choice for existing systems and cases where Pod Identity's constraints or integration model do not fit.
 
 ### Example: EKS Pod Identity trust policy
 
@@ -552,15 +486,7 @@ The key components are:
 - **IAM role:** Contains the trust policy and permissions for the resulting session.
 - **Credential helper:** Obtains temporary credentials using the supported Roles Anywhere flow.
 
-AWS documents the trust anchor, profile, certificate, and role requirements in its [IAM Roles Anywhere introduction](https://docs.aws.amazon.com/rolesanywhere/latest/userguide/introduction.html).&#x20;
-
-[image](https://www.google.com/s2/favicons?domain=https://docs.aws.amazon.com\&sz=32)
-
-IAM Roles Anywhere
-
-+1
-
-
+AWS documents the trust anchor, profile, certificate, and role requirements in its [IAM Roles Anywhere introduction](https://docs.aws.amazon.com/rolesanywhere/latest/userguide/introduction.html).
 
 ## Security design
 
@@ -583,13 +509,7 @@ When not to use it: If the workload already runs on an AWS service with a native
 
 IAM Access Analyzer helps you identify unintended access, review unused permissions, validate policies, and generate policy recommendations from observed activity.
 
-It is not just a tool for finding public S3 buckets. Its capabilities include several distinct types of analysis.&#x20;
-
-[image](https://www.google.com/s2/favicons?domain=https://docs.aws.amazon.com\&sz=32)
-
-AWS Identity and Access Management
-
-+1
+It is not just a tool for finding public S3 buckets. Its capabilities include several distinct types of analysis.
 
 
 
@@ -604,14 +524,7 @@ AWS Identity and Access Management
 | Custom policy checks | Whether a policy change violates specified access rules                         |
 | Policy generation    | Suggested IAM policies based on CloudTrail activity                             |
 
-External and internal resource analysis is Regional, so enable external access analyzers in each Region where you need coverage. Unused access analysis does not require a separate analyzer in every Region.&#x20;
-
-[image](https://www.google.com/s2/favicons?domain=https://docs.aws.amazon.com\&sz=32)
-
-AWS Identity and Access Management
-
-+1
-
+External and internal resource analysis is Regional, so enable external access analyzers in each Region where you need coverage. Unused access analysis does not require a separate analyzer in every Region.
 
 
 ## Example: an unintended public resource policy
@@ -637,15 +550,7 @@ flowchart TD
 
 The important distinction is between detecting a problem and changing production permissions. An automated workflow should not blindly remove every external grant: some cross-account sharing is intentional.
 
-AWS provides a [documented remediation process](https://docs.aws.amazon.com/IAM/latest/UserGuide/access-analyzer-findings-remediate.html) for external, internal, and unused-access findings.&#x20;
-
-[image](https://www.google.com/s2/favicons?domain=https://docs.aws.amazon.com\&sz=32)
-
-AWS Identity and Access Management
-
-+1
-
-
+AWS provides a [documented remediation process](https://docs.aws.amazon.com/IAM/latest/UserGuide/access-analyzer-findings-remediate.html) for external, internal, and unused-access findings.
 
 ## Automated remediation design
 
@@ -707,30 +612,6 @@ The final section ties the module together into a repeatable architecture review
 
 ![alt text](img/d08-1.png)
 
-Identity and governance
-
-IAM Identity Center · AWS Organizations · SCPs/RCPs
-
-Human access
-
-Federated identities, permission sets, MFA, privileged access controls
-
-Workload access
-
-ECS task roles, EKS Pod Identity, IRSA, Roles Anywhere where appropriate
-
-Deployment access
-
-GitHub Actions OIDC, Pulumi deployment roles, controlled role assumption
-
-Resource access
-
-Scoped identity policies, resource policies, ABAC, cross-account sharing
-
-Continuous security review
-
-CloudTrail · IAM Access Analyzer · policy validation · findings and remediation
-
 ## Security review checklist
 
 Use this checklist when evaluating an existing AWS environment or reviewing a new design.
@@ -739,53 +620,53 @@ Use this checklist when evaluating an existing AWS environment or reviewing a ne
 
 0/19 reviewed
 
-**Organization and accounts**
+- **Organization and accounts**
 
-Management account has minimal administrative use and restricted access.
+  Management account has minimal administrative use and restricted access.
 
-Development, staging, production, and security responsibilities are appropriately separated.
+  Development, staging, production, and security responsibilities are appropriately separated.
 
-SCPs and RCPs are tested and applied at the intended organizational scope.
+  SCPs and RCPs are tested and applied at the intended organizational scope.
 
-Delegated administrators have only the required service-level responsibilities.
+  Delegated administrators have only the required service-level responsibilities.
 
-**Identity and permissions**
+- **Identity and permissions**
 
-Human access uses an approved federation and permission-set workflow where practical.
+  Human access uses an approved federation and permission-set workflow where practical.
 
-Workloads use temporary credentials instead of embedded long-lived AWS access keys.
+  Workloads use temporary credentials instead of embedded long-lived AWS access keys.
 
-Cross-account role trust is scoped to intended principals.
+  Cross-account role trust is scoped to intended principals.
 
-Policies are least-privilege and avoid unnecessary wildcards.
+  Policies are least-privilege and avoid unnecessary wildcards.
 
-Sensitive tags cannot be changed by unauthorized principals.
+  Sensitive tags cannot be changed by unauthorized principals.
 
-**Workload and resource access**
+- **Workload and resource access**
 
-ECS execution roles and application task roles are separated.
+  ECS execution roles and application task roles are separated.
 
-EKS workloads use an appropriate supported identity mechanism.
+  EKS workloads use an appropriate supported identity mechanism.
 
-Resource-sharing grants are documented and periodically reviewed.
+  Resource-sharing grants are documented and periodically reviewed.
 
-Sensitive resources have appropriate encryption and key permissions.
+  Sensitive resources have appropriate encryption and key permissions.
 
-External workloads use a supported credential mechanism and protected private keys.
+  External workloads use a supported credential mechanism and protected private keys.
 
-**Detection and operations**
+- **Detection and operations**
 
-Access Analyzer covers the relevant Regions and accounts.
+  Access Analyzer covers the relevant Regions and accounts.
 
-Critical policy changes receive validation and review.
+  Critical policy changes receive validation and review.
 
-Findings have owners, response procedures, and remediation records.
+  Findings have owners, response procedures, and remediation records.
 
-Emergency access and recovery processes are documented and tested.
+  Emergency access and recovery processes are documented and tested.
 
-Pulumi changes are reviewed, version-controlled, and applied through controlled identities.
+  Pulumi changes are reviewed, version-controlled, and applied through controlled identities.
 
-Reset reviewCopy checklist
+  Reset reviewCopy checklist
 
 ## Common architecture trade-offs
 
