@@ -83,8 +83,6 @@ At the receiving end, the process is reversed so the application can interpret t
 
 Each layer adds information needed by the next part of the journey.
 
-Simplified illustration. Real packets may contain additional headers, options, or encapsulation layers.
-
 The units have different names:
 
 - **Application data:** the message being sent.
@@ -136,13 +134,13 @@ For a prefix length $p$, the total number of IPv4 addresses is:
 
 $$ 2^{32-p} $$
 
-For conventional IPv4 subnets, two addresses are traditionally reserved: the network address and broadcast address. However, AWS reserves five IPv4 addresses in each VPC subnet, so the number available for ordinary resource assignments is generally:
+**For conventional IPv4 subnets, two addresses are traditionally reserved:** the network address and broadcast address. However, AWS reserves five IPv4 addresses in each VPC subnet, so the number available for ordinary resource assignments is generally:
 
 $$ 2^{32-p}-5 $$
 
 For example, a `/24` subnet contains 256 addresses, of which 251 are available for AWS resource assignment under the usual reservation rules.
 
-AWS-specific reservations are important: don't assume the traditional usable-host calculation gives you the number of assignable addresses in an AWS subnet.
+**AWS-specific reservations are important:** don't assume the traditional usable-host calculation gives you the number of assignable addresses in an AWS subnet.
 
 ### Calculating a subnet by hand
 
@@ -202,9 +200,9 @@ Two unrelated networks can both use `10.0.0.0/16` while isolated. But if you lat
 
 ### Public IPv4 addresses
 
-A public IPv4 address is globally routable in principle. In AWS, assigning a public address does not automatically make an application reachable: the resource also needs an appropriate route, permitted traffic, and a listening service.
+A public IPv4 address is globally routable in principle. **In AWS, assigning a public address does not automatically make an application reachable:** the resource also needs an appropriate route, permitted traffic, and a listening service.
 
-AWS public IPv4 addresses are subject to charges, so public addressing should be deliberate rather than automatic.&#x20;
+AWS public IPv4 addresses are subject to charges, so public addressing should be deliberate rather than automatic.
 
 For example:
 
@@ -242,9 +240,9 @@ An IP packet contains a destination IP address. Routers use routing tables to de
 
 A route typically includes:
 
-- Destination prefix: the network or address the route matches.
-- Next hop or target: where traffic should go.
-- Metric or priority: how competing routes are evaluated, depending on the routing system.
+- **Destination prefix:** the network or address the route matches.
+- **Next hop or target:** where traffic should go.
+- **Metric or priority:** how competing routes are evaluated, depending on the routing system.
 
 In AWS, a VPC route table contains a destination and a target, such as a local route, internet gateway, NAT gateway, VPN connection, or peering connection.&#x20;
 
@@ -344,7 +342,7 @@ A typical process on a conventional Ethernet LAN:
 
 If the destination is on another subnet, the sender normally resolves the MAC address of its default gateway, not the remote destination.
 
-AWS distinction: VPC networking is virtualized. You should understand ARP as a foundational Ethernet concept, but don't assume that you can inspect or control the underlying AWS physical network in the same way as a conventional LAN. AWS provides managed virtual networking abstractions.
+**AWS distinction:** VPC networking is virtualized. You should understand ARP as a foundational Ethernet concept, but don't assume that you can inspect or control the underlying AWS physical network in the same way as a conventional LAN. AWS provides managed virtual networking abstractions.
 
 ### DNS
 
