@@ -38,7 +38,7 @@ A VPC is not a virtual machine, a physical router you administer, or a single se
 
 ![alt text](img/1.png)
 
-The key difference is the operational model: AWS manages the underlying physical networking fabric, while you configure the logical network and the access rules for your workloads.
+**The key difference is the operational model:** AWS manages the underlying physical networking fabric, while you configure the logical network and the access rules for your workloads.
 
 A VPC does not automatically provide every kind of connectivity. For example, creating a VPC alone does not give your instances direct internet access. That requires appropriate routing and connectivity resources, which we'll build in Module 3.
 
@@ -123,7 +123,7 @@ AWS generally creates the following resources as part of the default VPC setup:
 
 Default subnets typically assign public IPv4 addresses automatically to launched instances, subject to the subnet configuration and launch settings. The internet gateway and route do not by themselves guarantee an instance is reachable; public addressing and security rules also matter.
 
-Important: Default VPCs and default subnets are convenient for introductory experiments, but they are not necessarily appropriate for production architecture.
+**Important:** Default VPCs and default subnets are convenient for introductory experiments, but they are not necessarily appropriate for production architecture.
 
 ### Custom VPC
 
@@ -183,7 +183,7 @@ This contains 65,536 IPv4 addresses before AWS subnet reservations and other all
 
 ![alt text](img/3.png)
 
-For ordinary AWS IPv4 subnets, AWS reserves five addresses in every subnet: the first four and the last. A `/24` therefore has 251 addresses available for assignment to resources.
+**For ordinary AWS IPv4 subnets, AWS reserves five addresses in every subnet:** the first four and the last. A `/24` therefore has 251 addresses available for assignment to resources.
 
 The address plan above is illustrative. Production subnet sizing should account for ENIs, load balancers, container IP consumption, scaling, and future growth.
 
@@ -219,9 +219,9 @@ A VPC's primary CIDR is its original IPv4 address range. A secondary CIDR is an 
 
 For example:
 
-* Primary: `10.42.0.0/16`
+* **Primary:** `10.42.0.0/16`
 
-* Secondary: `10.43.0.0/16`
+* **Secondary:** `10.43.0.0/16`
 
 A secondary CIDR can help when the original address space is becoming exhausted or when you need a separate range for a new workload.
 
@@ -235,11 +235,11 @@ IPv6 provides a much larger address space than IPv4. AWS can allocate an IPv6 CI
 
 Three common subnet models are:
 
-* IPv4-only: Resources use IPv4.
+* **IPv4-only:** Resources use IPv4.
 
-* Dual-stack: Resources can use both IPv4 and IPv6.
+* **Dual-stack:** Resources can use both IPv4 and IPv6.
 
-* IPv6-only: Resources use IPv6, subject to service and workload compatibility.
+* **IPv6-only:** Resources use IPv6, subject to service and workload compatibility.
 
 IPv6 is not simply a larger IPv4 range. Routing, security, DNS records, application compatibility, and internet connectivity all need to be considered independently. IPv6 addresses are globally unique in many AWS configurations, so don't assume IPv4-style private addressing or NAT behavior.
 
@@ -269,11 +269,11 @@ The route table has a local route that allows communication between subnets in t
 
 Every VPC has a main route table. Every subnet is associated with exactly one route table at a time, either explicitly or implicitly through the main route table.
 
-* Main route table: The fallback route table for subnets without an explicit association.
+* **Main route table:** The fallback route table for subnets without an explicit association.
 
-* Custom route table: A separate route table you create and associate with one or more subnets.
+* **Custom route table:** A separate route table you create and associate with one or more subnets.
 
-* Explicit association: The subnet is deliberately associated with a selected route table.
+* **Explicit association:** The subnet is deliberately associated with a selected route table.
 
 A custom route table is useful for isolating routing behavior. For example, later we'll give public subnets routes through an internet gateway while private subnets use a different route table.
 
@@ -297,7 +297,7 @@ The route table tells AWS where to send traffic; it is not a firewall. We'll stu
 
 ### 7\. VPC DNS attributes
 
-DNS translates names into addresses. Amazon VPC provides access to the Amazon Route 53 Resolver for DNS resolution within the VPC. Two VPC attributes are especially important: `enableDnsSupport` and `enableDnsHostnames`.
+DNS translates names into addresses. Amazon VPC provides access to the Amazon Route 53 Resolver for DNS resolution within the VPC. **Two VPC attributes are especially important:** `enableDnsSupport` and `enableDnsHostnames`.
 
 | Attribute          | What it controls                                                                                                       |
 | ------------------ | ---------------------------------------------------------------------------------------------------------------------- |
@@ -372,7 +372,7 @@ AWS documents these subnet reservations in its subnet-sizing guide.
 
 The primary private IPv4 address is associated with the primary network interface and is not reassigned to a different ENI while that primary assignment remains in place. Secondary private IPv4 addresses provide additional flexibility and can be reassigned between eligible interfaces.
 
-An important distinction: an ENI's private IP address is not the same thing as a public IPv4 address. When an instance has a public IPv4 address, AWS maps that public address to its private address for internet communication through the relevant internet gateway configuration. The instance generally operates using its private address internally.
+**An important distinction:** an ENI's private IP address is not the same thing as a public IPv4 address. When an instance has a public IPv4 address, AWS maps that public address to its private address for internet communication through the relevant internet gateway configuration. The instance generally operates using its private address internally.
 
 We'll inspect ENIs in the lab indirectly by listing network interfaces associated with our subnet. Because we won't launch an EC2 instance, the subnet will not contain an instance ENI created by the lab.
 
@@ -392,7 +392,7 @@ The shared responsibility model distinguishes security of the cloud from securit
 
 For example, AWS provides the underlying VPC router functionality, but you must design your routes correctly. AWS offers security groups, but you must choose appropriate rules. AWS provides infrastructure across AZs, but your architecture must use multiple AZs when the required resilience calls for it.
 
-Production principle: managed infrastructure reduces operational burden; it does not eliminate the need for network design, access control, monitoring, or incident response.
+**Production principle:** managed infrastructure reduces operational burden; it does not eliminate the need for network design, access control, monitoring, or incident response.
 
 ### 10\. Hands-on lab — Create a custom VPC with Pulumi
 
