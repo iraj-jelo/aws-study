@@ -4,15 +4,15 @@ Before working with AWS services such as VPC, EC2, S3, Lambda, IAM, or Route 53,
 
 AWS has a hierarchy of concepts:
 
-* AWS Account – Your isolated AWS environment and administrative boundary.
+* **AWS Account –** Your isolated AWS environment and administrative boundary.
 
-* AWS Region – A geographical area where AWS operates infrastructure.
+* **AWS Region –** A geographical area where AWS operates infrastructure.
 
-* Availability Zone (AZ) – An isolated infrastructure location within a Region.
+* **Availability Zone (AZ) –** An isolated infrastructure location within a Region.
 
-* Data Center – The physical facilities containing AWS servers and networking equipment.
+* **Data Center –** The physical facilities containing AWS servers and networking equipment.
 
-* AWS Edge Locations – Infrastructure used to deliver content and provide services closer to users.
+* **AWS Edge Locations –** Infrastructure used to deliver content and provide services closer to users.
 
 There are also management interfaces and tools, such as the AWS Management Console, AWS CLI, SDKs, and Infrastructure as Code tools like Pulumi.
 
@@ -78,13 +78,13 @@ When an organization manages multiple AWS accounts, it can use AWS Organizations
 
 Important concepts:
 
-* Management Account: The primary account managing the organization.
+* **Management Account:** The primary account managing the organization.
 
-* Member Accounts: Other accounts belonging to the organization.
+* **Member Accounts:** Other accounts belonging to the organization.
 
-* Organizational Units (OUs): Logical groups of accounts.
+* **Organizational Units (OUs):** Logical groups of accounts.
 
-* Service Control Policies (SCPs): Organization-level permission guardrails.
+* **Service Control Policies (SCPs):** Organization-level permission guardrails.
 
 Example:
 
@@ -106,7 +106,7 @@ AWS Organization
     └── Security Account
 ```
 
-An important distinction: SCPs define maximum available permissions for accounts and do not themselves grant permissions.
+**An important distinction:** SCPs define maximum available permissions for accounts and do not themselves grant permissions.
 
 ### 2\. AWS Regions
 
@@ -151,21 +151,21 @@ AWS Global Infrastructure
 
 ### Why do Regions matter?
 
-1\. Latency
+**1\. Latency**
 
 You generally want application infrastructure close to your users.
 
 For example, if most of your users are in Europe, deploying in Frankfurt may reduce network latency compared with deploying in Virginia.
 
-2\. Compliance and data residency
+**2\. Compliance and data residency**
 
 Some organizations must keep certain data within particular geographical jurisdictions.
 
-3\. Disaster recovery
+**3\. Disaster recovery**
 
 You can deploy infrastructure in multiple Regions so that an application can recover if an entire Region becomes unavailable.
 
-4\. Service availability
+**4\. Service availability**
 
 Not every AWS service or feature is available in every Region.
 
@@ -200,7 +200,7 @@ You can also configure a default Region:
 aws configure set region eu-central-1
 ```
 
-Important: Regions are independent deployment locations, but not every AWS resource is Region-scoped. Some services and resources have global scope.
+**Important:** Regions are independent deployment locations, but not every AWS resource is Region-scoped. Some services and resources have global scope.
 
 ### 3\. Availability Zones (AZs)
 
@@ -254,7 +254,7 @@ An AZ name such as `eu-central-1a` can map to different physical AZs in differen
 
 An AZ ID, such as `euc1-az1`, identifies the same physical AZ across accounts.
 
-This distinction matters when designing cross-account networking, particularly when sharing subnets or planning infrastructure placement. AWS Regions and Availability Zones +1
+This distinction matters when designing cross-account networking, particularly when sharing subnets or planning infrastructure placement.
 
 ### 4\. Data Centers
 
@@ -326,7 +326,7 @@ Some relevant AWS services:
 | AWS WAF           | Web application firewall |
 | AWS Shield        | DDoS protection          |
 
-An important distinction: Edge Locations are not Availability Zones. You don't normally deploy your EC2 instances or VPCs into ordinary CloudFront edge locations.
+**An important distinction:** Edge Locations are not Availability Zones. You don't normally deploy your EC2 instances or VPCs into ordinary CloudFront edge locations.
 
 ### 6\. Other AWS Infrastructure Locations
 
@@ -516,7 +516,7 @@ aws ec2 describe-instances \
 
 You can also configure profiles to use IAM Identity Center (formerly AWS SSO), IAM roles, or other credential providers.
 
-Security recommendation: Prefer temporary credentials through IAM Identity Center or IAM roles instead of creating long-lived IAM access keys for everyday development.
+**Security recommendation:** Prefer temporary credentials through IAM Identity Center or IAM roles instead of creating long-lived IAM access keys for everyday development.
 
 ### 9\. AWS SDKs and APIs
 
@@ -814,4 +814,4 @@ These are useful references for continuing your AWS learning:
 
 * [Pulumi AWS Documentation](https://www.pulumi.com/docs/iac/clouds/aws/?utm_source=chatgpt.com)
 
-My recommendation for your AWS learning path: Understand these concepts before going deeper into individual services. In particular, always distinguish between an AWS account, a Region, an AZ, and a resource's scope. These distinctions will make VPC, IAM, EC2, RDS, ECS, and multi-account architecture much easier to understand.
+**My recommendation for your AWS learning path:** Understand these concepts before going deeper into individual services. In particular, always distinguish between an AWS account, a Region, an AZ, and a resource's scope. These distinctions will make VPC, IAM, EC2, RDS, ECS, and multi-account architecture much easier to understand.
