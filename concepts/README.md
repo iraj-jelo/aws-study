@@ -698,8 +698,6 @@ This EC2 instance is deployed in a particular AZ.
 
 You cannot simply change its AZ by changing a Region selector. Moving workloads between AZs requires an appropriate migration or redeployment process.
 
-AWS SDKs and Tools +2
-
 ### 12\. AWS Resource Names and ARNs
 
 AWS uses Amazon Resource Names (ARNs) to uniquely identify resources.
