@@ -338,7 +338,7 @@ Besides Regions and AZs, AWS provides additional infrastructure options.
 | Wavelength Zones | Run workloads close to telecommunications 5G networks.                        |
 | AWS Outposts     | Extend AWS infrastructure and services into your own data center or facility. |
 
-For example, AWS Outposts is useful when an organization needs AWS infrastructure on-premises because of latency, local data processing, or operational requirements. Amazon Elastic Compute Cloud +1
+For example, AWS Outposts is useful when an organization needs AWS infrastructure on-premises because of latency, local data processing, or operational requirements.
 
 ### 7\. AWS Management Console
 
