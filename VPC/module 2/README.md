@@ -73,13 +73,13 @@ A packet destined for `10.20.1.10` uses the Transit Gateway route because `/16` 
 
 A packet destined for `8.8.8.8` uses the default route through the Internet Gateway.
 
-![AWS Transit Gateway — asymmetric routing, shared services VPC and beyond | by Vahe Sahakyan | The Startup | Medium](https://images.openai.com/static-rsc-4/kd9BIqRpYoNsPIZsXZVK7r-9pGlQROG4MalD32md6P9bPXHnVRp6QlBu_gdTYCOOLUIHREWVX6Q7DGTuxCcfhZ3OEm_Qn9lDFCFTblkmegF7q_rWx9hhNcFrpbCzeRYMvXX3LqGbPI_ISQX3cOeaBos2xQO1AYiTbDBi3BQGljetLwW4DvumT1Mfkal9axm9?purpose=fullsize)
+![AWS Transit Gateway — asymmetric routing, shared services VPC and beyond | by Vahe Sahakyan | The Startup | Medium](img/1.jpg)
 
 An important distinction: route tables do not grant permission to communicate. They only determine the network path. Security Groups and Network ACLs control traffic permissions.
 
 ### 3\. Internet Gateway (IGW)
 
-![Network Services | AWS](https://images.openai.com/static-rsc-4/_BLphRVEo2H3WEKFUNsjFmgeBmHepPbjHqqdg31yMHZl6wTEdL-ASneKz4x8Z6lM44XdqaYN_4R_L4gqNOiYo0VswrtTMPlrJpfJ8mjfKnNt9_YTVN5pm6Smt6GaEVUTumzFYm7ht1GZwjZar9ELCg-IWjHpu2-_ogsNz7yLY-qPqURTolxzt9XlSNJ4_vQS?purpose=fullsize)
+![Network Services | AWS](img/2.jpg)
 
 Internet Gateway
 
@@ -178,7 +178,7 @@ A public subnet typically has this configuration:
 | 10.0.0.0/16 | Local            |
 | 0.0.0.0/0   | Internet Gateway |
 
-![Medium](https://images.openai.com/static-rsc-4/5bnoOjZ9kvzQzg6tIuKzcig-5VuswnWa9Xu2KOk-ZjI92Y2Kha5iJH_sTz4ydg-4PyRM1RcOchS16bwbztMlqo_Tx4Kx8OBdXlrF8JPjZcPzgyOuLrKzKoOeJyeZZupRxyR9ZQnK1fanIaHhVBycydASbNC80jg5L8IcRkW4CdEMSevRqNGERGYLM0LRDL3-?purpose=fullsize)
+![Medium](img/3.jpg)
 
 The default route sends internet-bound traffic through the Internet Gateway.
 
@@ -266,7 +266,7 @@ This is where NAT Gateway becomes useful.
 
 ### 5.1 What is a NAT Gateway?
 
-![AWS Networking:  VPC, Internet Gateway, NAT Gateway, Route Table, Network ACL, Security Group, and Endpoints.](https://images.openai.com/static-rsc-4/yldaHsE_bajY90kyVuvcpc3JMPmHY0x5H2W3XFzEMEiIDd9uKHCsxM52fc73b42_qcHeL4FjloNQO9JKZK-efvoJ1ZhYFsqeg4xPvKaHufp2qRSnrUwMDnYEMsWKrt_92ms7cKxgDtwdCJ3JMFp0p50dz4m5F3DM8tKBDjSpSfUFHxychiW93fEVs6MmPTSZ?purpose=fullsize)
+![AWS Networking:  VPC, Internet Gateway, NAT Gateway, Route Table, Network ACL, Security Group, and Endpoints.](img/4.jpg)
 
 Network Address Translation Gateway
 
@@ -274,7 +274,7 @@ NAT Gateway allows resources in private subnets to initiate connections to exter
 
 Consider this architecture:
 
-![If AWS Networking Confuses You — This Guide Is Your Missing Map | by Muhammad Shahbaj | Medium](https://images.openai.com/static-rsc-4/Ec2waY3UUyc1VWBggxuUzdfoVHvbLPI5-S-K86JtCemubcBW2C7QpASLKmy0UbPTAEIkqYQGAqaSPHeU92vVncM4zfpeLagYdbsWWaTJ-_QbFzftYA4RTFxBOu9hCZZEtM8q1dfuss-R4XX3NB-wJvECN4EkaMZ9pTBALSDzJAv2hrm2-PnXRnI4YKOiLdbr?purpose=fullsize)
+![If AWS Networking Confuses You — This Guide Is Your Missing Map | by Muhammad Shahbaj | Medium](img/5.jpg)
 
 The traffic flow is:
 
@@ -389,7 +389,7 @@ Your private subnet can now send IPv4 internet-bound traffic through the NAT Gat
 
 Let's combine what we've learned.
 
-![Simple, Secure, and Highly Available Web Server AWS Architecture | by Ajie Nofrizan | Medium](https://images.openai.com/static-rsc-4/-DhIvQIU_eikHqv7SuWkM3cntAsenqTkZtG-G_QpF7ZIPgFk_xWBadh9DJfdWccoRWVdPf5YaYPGVBWf8MgH0SJpwk0xAGqnKB_2o0GDsTsriJN-w-L7DQTdZEEAjSsZnNps0W4kyw5w9lleFcMdHY1g_HaWTV0DfGmlSVTQ9Hk-E1xkRKHZ7G01uxkiwRkC?purpose=fullsize)
+![Simple, Secure, and Highly Available Web Server AWS Architecture | by Ajie Nofrizan | Medium](img/6.jpg)
 
 A production-oriented architecture might look like this:
 
@@ -601,7 +601,7 @@ Destination: 8.8.8.8
 
 Traffic flow:
 
-![VPC Traffic Flow and Security — AWS Project #6 | by Alexis Patterson | Medium](https://images.openai.com/static-rsc-4/H_yl4i-YcA5cZJ0FW-u1CB_aCdErV4CvPbM8PMpPYi3EtW4C6PcbSU_3zILQo9RBFccfPTOer1T-qDqymCD4MBqbHY2isvzfJ1Bl6PA0g1IsVMH1vCMq5qOR1WgAlKxEv_g4Zv5MfCgZhGY25zi29JB-rCJlt6IlayDzrCkRg0IOmXPOXMKAObSRV27gK0Xy?purpose=fullsize)
+![VPC Traffic Flow and Security — AWS Project #6 | by Alexis Patterson | Medium](img/7.jpg)
 
 * EC2 sends a packet to `8.8.8.8`.
 
@@ -626,7 +626,7 @@ Destination: 8.8.8.8
 
 Traffic flow:
 
-![Mastering NAT Gateways in AWS VPC | by Nishant Gupta | Data Science Collective | Medium](https://images.openai.com/static-rsc-4/EP4B4NmVVvYh5epegzE62cxq73dYj_IE9WcB7J9j2pOqsPjC5EY3y0rULyKUXst-xBALQTvO8sx5YO_K27EE9TcBArJqFSRbFhqh8m09dxUaeOa2hT4hO0p3aKT_okJabd_Ha6MJX90ZT2JHq_IY-xcaTX4twVRAFe0yAKkvneb3ex_4erEEV9RcYg3inm0O?purpose=fullsize)
+![Mastering NAT Gateways in AWS VPC | by Nishant Gupta | Data Science Collective | Medium](img/8.jpg)
 
 * EC2 sends a packet to `8.8.8.8`.
 
@@ -711,7 +711,7 @@ What if an IPv6 instance needs outbound internet access but should not accept un
 
 AWS provides the Egress-only Internet Gateway.
 
-![How I Learned AWS Batch: A Hands-On Journey with a Simple Python Job | by Emmanuel Ugwu | Medium](https://images.openai.com/static-rsc-4/KFzYCp7lv1FTtqBQZl1r4Q2JPrwujtnM0gNVpTtfTjKwwep9S044E0QvheVn5mgDak4XtPsdsLNY-r5FcQmgpej1XjN_gyNu12Hd11Aj-OcNIK7P3QTOkz273_lHoGO4rFv4bhDWM2TFScTqBU3DMoeg58FXGBE1cWK4e3lYtE3B73HppVdqPueMAxekwNzF?purpose=fullsize)
+![How I Learned AWS Batch: A Hands-On Journey with a Simple Python Job | by Emmanuel Ugwu | Medium](img/9.jpg)
 
 It works similarly to the outbound-only connectivity concept of a public NAT Gateway, but for IPv6.
 
@@ -944,7 +944,7 @@ Consider a SaaS application deployed using FastAPI, PostgreSQL, ECS Fargate, and
 
 A sensible network design would be:
 
-![Accelerate Migration and Modernization with a Reusable Solution to Deploy Container Applications on AWS | AWS Partner Network (APN) Blog](https://images.openai.com/static-rsc-4/wS6JIqqWzwYcnxuuSjNJA0V7i6t9U9ceNDoupl5n09zMpWNhoJCbOwvrUlVW6EIXDDuH77V7i5ZzzdTyKGeMGevvy8xfDgfrM4smklSoCTSLju3Md9jJdIXoRyutPVxmWECr3lcbIjdiJahM0vlJ-RDYb2dEqczagb-EA_GbQhMMz9kgKnZi5hxtkGQ3Ka-Z?purpose=fullsize)
+![Accelerate Migration and Modernization with a Reusable Solution to Deploy Container Applications on AWS | AWS Partner Network (APN) Blog](img/10.jpg)
 
 | Component                 | Network placement           |
 | ------------------------- | --------------------------- |
