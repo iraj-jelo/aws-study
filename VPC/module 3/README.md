@@ -4,7 +4,7 @@ Worked for 1m 21s
 
 AWS Networking · Beginner–Intermediate · Security Groups, Network ACLs, ECS, EC2, ALB and RDS
 
-![AWS: Stateless vs Stateful packet filtering](https://images.openai.com/static-rsc-4/vdFC3dCgh5ebtcSJ8m63N7X8BKiM4eOp3NHpv8E3PoQGlA6wxY2on9jI3y0EoQw2_VqX7Nj_cfcS6ovY0irXnKwPCC1lCiPJF0G-qfvypdQS15V5Vr7qnMrpkozh8gChuAFGaskc-iCXopd2RXW6JVNby80bsPzH99XiFmztTXQnPu4ueH-ggRbGFY6XIEGU?purpose=fullsize)
+![AWS: Stateless vs Stateful packet filtering](img/1.jpg)
 
 ### 1\. Introduction
 
@@ -32,7 +32,7 @@ Understanding their differences is essential when deploying:
 
 Consider a typical application architecture:
 
-![Deploying Adminer on ECS to Access a Private RDS Database (Terraform) - DEV Community](https://images.openai.com/static-rsc-4/ymB1EHjL-vVGSdSakELgC2OR6pskF5uRMP5Ka6KboikVUlmcArdHzeWq4kDZqVv4gEq9TiEMSfBtWyMYAcU6uGDN9raP18kyo5CMJzvi312d85FNo9jUOxn8-YNWaAp3vv3BgZDZX-wHIIN71YGxBkNiBpU2x_ZU1VT-VnIeQEERCAsrCBzPwoeZshPcg_DT?purpose=fullsize)
+![Deploying Adminer on ECS to Access a Private RDS Database (Terraform) - DEV Community](img/2.jpg)
 
 A user accesses an application through an Application Load Balancer (ALB). The ALB forwards requests to an ECS service, which communicates with an RDS database.
 
@@ -93,7 +93,7 @@ Stateful means AWS automatically allows response traffic for connections permitt
 
 Consider an EC2 instance initiating an HTTPS connection to an external server.
 
-![OSI Model: Layer 7 — Stateful & Stateless Firewalls | by Walid Mahmoud | Medium](https://images.openai.com/static-rsc-4/B19pD1hT2yqk73Y0A56LraKPKb4HihCAVHlOGJMYdXD5xKqv0XmwHIlwQTmS0KopDqxDQv-8QF374unudB7COBFOE--qnccmsgLU_uSFbJmb3x7e082XsNucGCtLlN32isni1kqdOc4bwp_4FSQjZkFlAlJsY9uOsMc7Ewv7Wf4zFFdhHCiFLGUTdy4ob2CQ?purpose=fullsize)
+![OSI Model: Layer 7 — Stateful & Stateless Firewalls | by Walid Mahmoud | Medium](img/3.jpg)
 
 Suppose the outbound rule allows:
 
@@ -219,7 +219,7 @@ A Network ACL is a firewall associated with a subnet.
 
 Unlike Security Groups, NACLs operate at the subnet boundary.
 
-![Security Groups vs ACLs Explained](https://images.openai.com/static-rsc-4/nZ7IvXNVjY4AJrBIdtnX7JEJ74P906YOqRki0QFdS-LZ0x-IRzF7m4Fj-c5PC7R24twgwo9cScpqa1KR86UYWpy_AxJt8Yf1PGQHC6mKx0BRP5Xg7aBjIY9bygTqmvdFREUv6QsEqD9AM6E4wOAwdQ1Fw7WlJgrq4eqof3WDfyj4tois5WUg5LlQT_cho9V1?purpose=fullsize)
+![Security Groups vs ACLs Explained](img/4.jpg)
 
 For example:
 
@@ -386,7 +386,7 @@ Instead of allowing traffic from an entire subnet or CIDR range, you can allow t
 
 Consider:
 
-![The Related Resources Tab for Security Groups Is Now GA — See What’s Using Your SG at a Glance | by Yoshiyuki Watanabe | Medium](https://images.openai.com/static-rsc-4/GUn5j3FHKnXyHKR5F-jPz7Z8j3Reft2ch-Ii_Oo-KSH4f9-b_q43SOU5l6hEGgCwfE9SQZhbZ2F8AW6SxCFX4KNiPvUWhajExImdAoUY81v-V2uRG0oX-Qpm52wAsGHztCvdpo78dWAv1OxLZXXkoz56pVIsV77L-1BZ3qbwDnxeycEZeO7okeDbPtCfSNgD?purpose=fullsize)
+![The Related Resources Tab for Security Groups Is Now GA — See What’s Using Your SG at a Glance | by Yoshiyuki Watanabe | Medium](img/5.jpg)
 
 ```text
 Internet
@@ -494,7 +494,7 @@ Let's compare both mechanisms more systematically.
 
 Traffic can be subject to both controls.
 
-![【30分AWSハンズオン(4)】セキュリティグループとネットワークACLの違いを確認してみよう - サーバーワークスエンジニアブログ](https://images.openai.com/static-rsc-4/hEvon9sahhko5YNP4Z3-WpjsN8ZVZWZggLg7nQsg5G9A22c4KEo4Pi67acrUKTsrdasIwNE8aKwQHqOIZhtZJ7hslAm-MqXkGXed0ELsrlC67J6MfFoOd7vtILDSYUqTv215BB_YB0WDwJNMrkKHF6lTG4MCGkNWP3ILUtfnTQ1SFed_oZ_NY4Y92ebOj4aj?purpose=fullsize)
+![Exploring the Differences Between Security Groups and Network ACLs](img/6.jpg)
 
 For traffic entering an EC2 instance:
 
@@ -661,7 +661,7 @@ Remember that RDS network access also depends on its subnet group, public access
 
 ### 6.5 Complete security architecture
 
-![Accelerate Migration and Modernization with a Reusable Solution to Deploy Container Applications on AWS | AWS Partner Network (APN) Blog](https://images.openai.com/static-rsc-4/wS6JIqqWzwYcnxuuSjNJA0V7i6t9U9ceNDoupl5n09zMpWNhoJCbOwvrUlVW6EIXDDuH77V7i5ZzzdTyKGeMGevvy8xfDgfrM4smklSoCTSLju3Md9jJdIXoRyutPVxmWECr3lcbIjdiJahM0vlJ-RDYb2dEqczagb-EA_GbQhMMz9kgKnZi5hxtkGQ3Ka-Z?purpose=fullsize)
+![Accelerate Migration and Modernization with a Reusable Solution to Deploy Container Applications on AWS | AWS Partner Network (APN) Blog](img/7.jpg)
 
 | Component   | Subnet  | Security Group inbound       |
 | ----------- | ------- | ---------------------------- |
