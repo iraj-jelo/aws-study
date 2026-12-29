@@ -172,19 +172,19 @@ For detailed storage behavior, we'll go deeper in Module 2.
 
 There are several ways to administer a Linux instance.
 
-SSH
+- **SSH**
 
-Uses a key pair or another supported SSH authentication method. Traditional SSH access requires a network path and an appropriately configured security group.
+    Uses a key pair or another supported SSH authentication method. Traditional SSH access requires a network path and an appropriately configured security group.
 
-EC2 Instance Connect
+- **EC2 Instance Connect**
 
-Provides supported ways to establish SSH connections, including browser-based access where configured. It still requires the appropriate connectivity and permissions.
+    Provides supported ways to establish SSH connections, including browser-based access where configured. It still requires the appropriate connectivity and permissions.
 
-AWS Systems Manager Session Manager
+- **AWS Systems Manager Session Manager**
 
-Allows interactive administration without opening inbound SSH ports when the instance, IAM permissions, SSM Agent, and required service connectivity are configured.
+    Allows interactive administration without opening inbound SSH ports when the instance, IAM permissions, SSM Agent, and required service connectivity are configured.
 
-Course recommendation: Prefer Session Manager for the secure administration lab. In the initial Pulumi exercise below, we'll expose only HTTP for testing and won't open port 22.
+**Course recommendation:** Prefer Session Manager for the secure administration lab. In the initial Pulumi exercise below, we'll expose only HTTP for testing and won't open port 22.
 
 ### 7\. Hands-on lab — Deploy a web server with Pulumi
 
