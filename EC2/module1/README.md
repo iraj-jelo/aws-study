@@ -36,7 +36,7 @@ By the end of this module, you should be able to:
 
 Amazon EC2 (Elastic Compute Cloud) provides resizable virtual computing capacity in AWS. You can use it to run web applications, APIs, background workers, development environments, and many other workloads.
 
-![Amazon Elastic Compute Cloud | AWS](https://images.openai.com/static-rsc-4/6GPiWPTS8KG0kxa4yXwW6f0UhenU0r0zIadMTdrNg6-L2tgOuPwy_vjXdHiA5u7jEAeFu7U7zak0V_rdFkAHzyvmeZV6kMiZrBQeFB5ub4QODMscHiXcGGoxXewejzGPUnE2ttqwLvPXw5c1PSc98IuDGauwq_rAR4lYxIYQwUGsIk5czB0i2IFVAK9abf6H?purpose=fullsize)
+![Amazon Elastic Compute Cloud | AWS](img/1.jpg)
 
 An EC2 instance is created from several configuration choices:
 
@@ -54,25 +54,7 @@ Think of an AMI as a starting template, an instance type as the hardware profile
 
 ### The provisioning sequence
 
-1\. Select an AMI
-
-Operating system and initial software
-
-2\. Select an instance type
-
-CPU, memory, and network capacity
-
-3\. Configure networking and access
-
-Subnet, security group, and identity
-
-4\. Launch the instance
-
-AWS provisions the virtual machine
-
-5\. Configure and run the application
-
-Bootstrap, validate, monitor, and troubleshoot
+![image](img/2.png)
 
 ### 3\. Understanding EC2 instance types
 
@@ -270,21 +252,7 @@ The AWS credentials configured for the Pulumi deployment must have permission to
 
 The lab uses the account's default VPC and its default subnet selection. This keeps the first compute exercise focused on EC2 rather than rebuilding networking from scratch.
 
-Internet client
-
-HTTP request to TCP port 80
-
-Default VPC and subnet
-
-Internet connectivity depends on existing VPC routing
-
-EC2 instance — Amazon Linux 2023
-
-Public IPv4 · Python HTTP server · User data
-
-Security group
-
-Inbound TCP 80 only; no inbound SSH rule
+![image](img/3.png)
 
 This architecture is appropriate as a learning exercise, not a finished production design. The server is internet-accessible over unencrypted HTTP, and the default VPC may not match your security requirements. Later modules will move toward private application subnets, HTTPS through an ALB, and controlled administration.
 
@@ -504,21 +472,7 @@ The lab uses a public AWS-managed AMI. In production, you may need a standardize
 
 A typical image workflow is:
 
-Base AMI
-
-AWS-managed operating system image
-
-Image build and hardening
-
-Patches, approved software, security settings
-
-Test and validate
-
-Boot, application checks, security checks
-
-Approved AMI
-
-Versioned image used by repeatable deployments
+![image](img/4.png)
 
 A custom AMI can be created from a configured instance or through an automated image-building pipeline. AMIs can also be copied between Regions and shared with other AWS accounts, subject to permissions and encryption constraints.
 
