@@ -31,6 +31,7 @@ Start the container for **macOS and Linux**:
 ```bash
 PORT=9297
 docker run --rm --memory=2g --memory-swap=2g -p 127.0.0.1:$PORT:$PORT \
+  --name aws-emulator \
   -e  EMULATOR_TELEMETRY=off \
   -e HOME="$HOME" -v "$HOME/.aws/emulator:$HOME/.aws/emulator" \
   aws-emulator -p $PORT
