@@ -526,7 +526,7 @@ Remember that manually created snapshots, Elastic IPs, or other resources outsid
 
 Try answering these questions before reading the explanations.
 
-1. What is the primary purpose of an AMI?
+**1. What is the primary purpose of an AMI?**
 
 To assign a public IP address
 
@@ -536,7 +536,7 @@ To control inbound network traffic
 
 To monitor CPU utilization
 
-2. What happens to a typical EBS-backed instance when it is stopped?
+**2. What happens to a typical EBS-backed instance when it is stopped?**
 
 The instance is automatically terminated
 
@@ -546,7 +546,7 @@ The instance is retained and can generally be restarted
 
 Its AMI is deleted
 
-3. Which resource controls permitted inbound HTTP traffic?
+**3. Which resource controls permitted inbound HTTP traffic?**
 
 AMI
 
@@ -556,7 +556,7 @@ Instance type
 
 User data
 
-4. Why is an AMI ID often unsuitable as a universal hard-coded value?
+**4. Why is an AMI ID often unsuitable as a universal hard-coded value?**
 
 AMI IDs are always secret
 
@@ -566,7 +566,7 @@ AMI IDs determine IAM permissions
 
 AMI IDs change every time an instance reboots
 
-5. What is the purpose of EC2 user data in this lab?
+**5. What is the purpose of EC2 user data in this lab?**
 
 To define IAM users
 
